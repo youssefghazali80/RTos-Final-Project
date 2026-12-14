@@ -12,7 +12,7 @@
 #include "gpio.h"
 #include "tm4c123gh6pm_registers.h"
 #include "buttons.h"
-#include "Leds.h"
+#include "leds.h"
 #include "sensors.h"
 void GPIO_ButtonsLedsPoteintiometerInit(void)
 {

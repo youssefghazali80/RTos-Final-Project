@@ -10,7 +10,7 @@
 
 #include "gpio.h"
 #include "buttons.h"
-#include "datatypes.h"
+#include "dataTypes.h"
 #include "task.h"
 #include "semphr.h"
 
