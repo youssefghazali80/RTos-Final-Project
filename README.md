@@ -4,6 +4,12 @@ A real-time embedded C exercise for independent driver and passenger seat-heater
 
 The project demonstrates task scheduling, interrupt-driven input, synchronization, ADC sensor acquisition, LED indicators, UART status output and diagnostic recording using FreeRTOS Kernel V10.5.1. The LEDs and simulated sensor inputs represent an educational prototype; it is not a production or safety-certified vehicle heater controller.
 
+## Hardware demonstration
+
+![TI Tiva C hardware prototype and live UART status for driver and passenger seat heaters](media/hardware-demonstration.png)
+
+The original physical prototype shows the Tiva C board, breadboard inputs and LED indicators alongside its UART terminal. In this example, the driver has a temperature reading of 15 and a requested heating level of 30, producing a HIGH-intensity status; the passenger has a reading of 5 and a requested level of 0, producing a NO-intensity status. The LEDs represent heater commands rather than actual powered automotive seat heaters.
+
 ## Software architecture
 
 ~~~mermaid
@@ -51,6 +57,7 @@ The configured heat levels in [dataTypes.h](dataTypes.h) are OFF, LOW (25), MEDI
 | [FreeRTOS/](FreeRTOS/) | Vendored FreeRTOS Kernel V10.5.1 and original license. |
 | [FreeRTOSConfig.h](FreeRTOSConfig.h) | Application kernel configuration (16 MHz configured clock, 100 Hz tick, preemption and time slicing). |
 | [targetConfigs/](targetConfigs/) | CCS target configuration. |
+| [media/](media/) | Original hardware demonstration image. |
 | [tm4c123gh6pm.cmd](tm4c123gh6pm.cmd), [startup file](tm4c123gh6pm_startup_ccs.c) | Linker configuration and startup/interrupt table. |
 
 ## Building
@@ -63,4 +70,4 @@ The FreeRTOS kernel's original [MIT license](FreeRTOS/License/license.txt) and s
 
 ## Verification status
 
-This documentation describes the current code, not verified real-hardware behavior. Intermediate build products are excluded while build recipes and the existing firmware image are kept. Future work should validate task stack sizes, ADC completion handling, diagnostic event behavior, runtime measurements and fault handling on the target hardware.
+The hardware image documents the original educational prototype. No new firmware build, physical hardware test or independent performance measurement was performed for this documentation update. Intermediate build products are excluded while build recipes and the existing firmware image are kept. Future work should validate task stack sizes, ADC completion handling, diagnostic event behavior, runtime measurements and fault handling on the target hardware.
